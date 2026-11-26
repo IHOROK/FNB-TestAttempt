@@ -1,0 +1,648 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6556691452875457991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5793787293123700011}
+  m_Layer: 0
+  m_Name: Downtown Cross
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5793787293123700011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6556691452875457991}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6791177090358554862}
+  - {fileID: 3008573179299689786}
+  - {fileID: 1911203615929802985}
+  - {fileID: 5619103421132734317}
+  - {fileID: 1548218477712763817}
+  - {fileID: 6122905780150783951}
+  - {fileID: 434377040639814178}
+  - {fileID: 6096055921588498033}
+  - {fileID: 6307160892829775335}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1047394632339302193
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown North West
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &434377040639814178 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 1047394632339302193}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1300368022076648954
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown West
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &1911203615929802985 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 1300368022076648954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2157858378583647930
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown South
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &1548218477712763817 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 2157858378583647930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2400059191230937129
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown East
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &3008573179299689786 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 2400059191230937129}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5004959929369080446
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown North
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &5619103421132734317 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 5004959929369080446}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6246839950600338941
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown Center
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &6791177090358554862 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 6246839950600338941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6635960370796503906
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown South East
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &6096055921588498033 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 6635960370796503906}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6662739328307102428
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown North East
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &6122905780150783951 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 6662739328307102428}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6848190705501567220
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793787293123700011}
+    m_Modifications:
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -45.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643580038357839043, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+      propertyPath: m_Name
+      value: Downtown South West
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+--- !u!4 &6307160892829775335 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 616465673779399955, guid: cd1d3a4d574ecbe49a8c69df4509c955, type: 3}
+  m_PrefabInstance: {fileID: 6848190705501567220}
+  m_PrefabAsset: {fileID: 0}
