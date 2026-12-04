@@ -8,6 +8,22 @@ using UnityEngine.InputSystem;
 public sealed class DemoFireHud : MonoBehaviour
 {
     private enum ExtinguisherReaction { Rocket, Spinning, Timer }
+    private struct BubbleMessage
+    {
+        public string title;
+        public string body;
+        public float duration;
+        public bool isIntro;
+
+        public BubbleMessage(string messageTitle, string messageBody, float messageDuration, bool intro)
+        {
+            title = messageTitle;
+            body = messageBody;
+            duration = messageDuration;
+            isIntro = intro;
+        }
+    }
+
     [SerializeField, Min(1f)] private float maximumDetectionDistance = 120f;
     [SerializeField, Min(0f)] private float edgePadding = 44f;
     [SerializeField, Min(16f)] private float ringSize = 54f;
@@ -28,17 +44,47 @@ public sealed class DemoFireHud : MonoBehaviour
     private Transform headAnchor;
     private DemoFirePatch[] fires = System.Array.Empty<DemoFirePatch>();
     private float nextRefreshTime;
-    private float introExpiresAt;
-    private bool introVisible;
+    private readonly Queue<BubbleMessage> messageQueue = new Queue<BubbleMessage>(2);
+    private BubbleMessage currentMessage;
+    private bool hasCurrentMessage;
+    private bool firstFireReactionQueued;
+    private float currentMessageExpiresAt;
+    private float nextMessageAllowedAt;
+    [SerializeField, Min(0f)] private float messageTransitionDelay = 0.45f;
     private string reactionText;
     private string reactionTitle = "Ой!";
-    private float reactionExpiresAt;
     private float nextDangerCheck;
     private bool dangerMessageActive;
     private bool showedRocketReaction;
     private bool showedSpinningReaction;
     private bool showedTimerReaction;
     private bool showedDangerReaction;
+    private int fireEntryCount;
+    private bool playerWasInFire;
+    private bool exitPopupOpen;
+    private float timeScaleBeforeExitPopup = 1f;
+
+    public static void NotifyPlayerEnteredFire()
+    {
+        var hud = FindFirstObjectByType<DemoFireHud>();
+        if (hud == null) return;
+
+        hud.fireEntryCount++;
+        string line;
+        if (hud.fireEntryCount == 1)
+            line = "Добре, що костюм вогнетривкий.";
+        else if (hud.fireEntryCount == 2)
+            line = "Ай, ай, ай... жартую!";
+        else
+        {
+            if (UnityEngine.Random.value >= 0.1f) return;
+            line = UnityEngine.Random.value < 0.5f
+                ? "Добре, що костюм вогнетривкий."
+                : "Ай, ай, ай... жартую!";
+        }
+
+        hud.EnqueueMessage("Ой!", line, 3f, false);
+    }
 
     public static void NotifyExtinguisherRocket()
     {
@@ -62,19 +108,20 @@ public sealed class DemoFireHud : MonoBehaviour
     {
         var hud = FindFirstObjectByType<DemoFireHud>();
         if (hud == null) return;
-        hud.reactionTitle = completed ? "Вітаю!" : "Йой!";
+        var title = completed ? "Вітаю!" : "Йой!";
+        string body;
         if (completed)
         {
-            hud.reactionText = "Усі вогнища загашено!\nЕтап перезапуститься за 4 секунди.";
+            body = "Усі вогнища загашено!\nЕтап перезапуститься за 4 секунди.";
         }
         else
         {
             var first = !hud.showedDangerReaction;
             hud.showedDangerReaction = true;
             var curse = first || UnityEngine.Random.value < 0.25f ? "ААА, *@#@!!!\n" : string.Empty;
-            hud.reactionText = curse + "Перезапуск етапу за 4 секунди.";
+            body = curse + "Перезапуск етапу за 4 секунди.";
         }
-        hud.reactionExpiresAt = Time.unscaledTime + 4f;
+        hud.EnqueueMessage(title, body, 4f, false);
     }
 
     private void Awake()
@@ -90,20 +137,47 @@ public sealed class DemoFireHud : MonoBehaviour
         StartCoroutine(BeginIntroAfterStartup());
     }
 
+    private void OnEnable()
+    {
+        DemoFirePatch.FireExtinguished += HandleFireExtinguished;
+    }
+
+    private void OnDisable()
+    {
+        DemoFirePatch.FireExtinguished -= HandleFireExtinguished;
+    }
+
     private IEnumerator BeginIntroAfterStartup()
     {
         // Let the terrain switcher finish its first large instantiation before starting the four-second timer.
         yield return null;
         yield return new WaitForEndOfFrame();
-        introVisible = true;
-        introExpiresAt = Time.unscaledTime + introDuration;
+        EnqueueMessage(
+            "Пожежа!",
+            "Я прихопив вогнегасники.\nЧитати інструкцію ніколи тож давай просто закинем їх у вогонь.\n...це ж безпечно! Так. Так?",
+            introDuration,
+            true);
     }
 
     private void Update()
     {
+        var keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        {
+            if (exitPopupOpen) CloseExitPopup();
+            else OpenExitPopup();
+        }
+
+        if (exitPopupOpen) return;
+
+        UpdateMessages();
         if (Time.unscaledTime >= nextDangerCheck)
         {
             nextDangerCheck = Time.unscaledTime + 0.2f;
+            var inFire = IsPlayerInBurningFire();
+            if (inFire && !playerWasInFire) NotifyPlayerEnteredFire();
+            playerWasInFire = inFire;
+
             var terrainSwitcher = FindFirstObjectByType<DemoTerrainSwitcher>();
             var playerInDanger = terrainSwitcher != null && terrainSwitcher.IsPlayerInDanger(transform.position);
             if (playerInDanger && !dangerMessageActive)
@@ -113,16 +187,22 @@ public sealed class DemoFireHud : MonoBehaviour
             }
             else if (!playerInDanger) dangerMessageActive = false;
         }
-        if (introVisible)
-        {
-            var keyboard = Keyboard.current;
-            var dismissPressed = keyboard != null && (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame);
-            if (dismissPressed || Time.unscaledTime >= introExpiresAt) introVisible = false;
-        }
         if (targetCamera == null) targetCamera = Camera.main;
         if (Time.unscaledTime < nextRefreshTime) return;
         nextRefreshTime = Time.unscaledTime + 0.25f;
         fires = FindObjectsByType<DemoFirePatch>(FindObjectsSortMode.None);
+    }
+
+    private bool IsPlayerInBurningFire()
+    {
+        foreach (var fire in fires)
+        {
+            if (fire == null || !fire.IsBurning) continue;
+            var offset = transform.position - fire.transform.position;
+            var contactRadius = fire.ContactRadius + 0.5f;
+            if (offset.sqrMagnitude <= contactRadius * contactRadius) return true;
+        }
+        return false;
     }
 
     private void OnGUI()
@@ -173,8 +253,67 @@ public sealed class DemoFireHud : MonoBehaviour
         GUI.matrix = oldMatrix;
         GUI.color = oldColor;
         DrawCountBadge(visibleCount);
-        if ((introVisible || Time.unscaledTime < reactionExpiresAt) && TryGetBubbleScreenPoint(out var bubbleScreenPoint))
-            DrawBubble(bubbleScreenPoint, Time.unscaledTime < reactionExpiresAt);
+        if (hasCurrentMessage && TryGetBubbleScreenPoint(out var bubbleScreenPoint))
+            DrawBubble(bubbleScreenPoint, currentMessage);
+        if (exitPopupOpen) DrawExitPopup();
+    }
+
+    private void OpenExitPopup()
+    {
+        if (exitPopupOpen) return;
+        exitPopupOpen = true;
+        timeScaleBeforeExitPopup = Time.timeScale;
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    private void CloseExitPopup()
+    {
+        exitPopupOpen = false;
+        Time.timeScale = timeScaleBeforeExitPopup;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    private void DrawExitPopup()
+    {
+        var oldColor = GUI.color;
+        var oldMatrix = GUI.matrix;
+        var scale = Mathf.Clamp(Screen.height / 720f, 0.75f, 1.35f);
+        GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(scale, scale, 1f));
+        var width = 380f;
+        var height = 210f;
+        var rect = new Rect((Screen.width / scale - width) * 0.5f, (Screen.height / scale - height) * 0.5f, width, height);
+
+        GUI.color = new Color(0f, 0f, 0f, 0.68f);
+        GUI.DrawTexture(new Rect(0f, 0f, Screen.width / scale, Screen.height / scale), Texture2D.whiteTexture);
+        GUI.color = new Color(0.12f, 0.09f, 0.07f, 0.97f);
+        GUI.DrawTexture(rect, Texture2D.whiteTexture);
+        GUI.color = new Color(0.95f, 0.35f, 0.12f, 1f);
+        GUI.DrawTexture(new Rect(rect.x, rect.y, rect.width, 5f), Texture2D.whiteTexture);
+
+        var titleStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 28, fontStyle = FontStyle.Bold };
+        titleStyle.normal.textColor = Color.white;
+        var messageStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 16, wordWrap = true };
+        messageStyle.normal.textColor = new Color(0.85f, 0.82f, 0.78f, 1f);
+        GUI.Label(new Rect(rect.x + 20f, rect.y + 22f, rect.width - 40f, 42f), "Вийти з гри?", titleStyle);
+        GUI.Label(new Rect(rect.x + 24f, rect.y + 67f, rect.width - 48f, 35f), "Твій прогрес буде втрачено.", messageStyle);
+
+        var buttonWidth = 145f;
+        var buttonHeight = 42f;
+        var buttonY = rect.y + 132f;
+        var cancelRect = new Rect(rect.x + 28f, buttonY, buttonWidth, buttonHeight);
+        var quitRect = new Rect(rect.x + rect.width - buttonWidth - 28f, buttonY, buttonWidth, buttonHeight);
+        if (GUI.Button(cancelRect, "Продовжити")) CloseExitPopup();
+        if (GUI.Button(quitRect, "Вийти"))
+        {
+            Time.timeScale = timeScaleBeforeExitPopup;
+            Application.Quit();
+        }
+
+        GUI.matrix = oldMatrix;
+        GUI.color = oldColor;
     }
 
     private Vector3 GetHeadWorldPoint()
@@ -207,7 +346,7 @@ public sealed class DemoFireHud : MonoBehaviour
         return fallback;
     }
 
-    private void DrawBubble(Vector2 headScreenPoint, bool showingReaction)
+    private void DrawBubble(Vector2 headScreenPoint, BubbleMessage message)
     {
         if (speechBubbleTexture == null) return;
         var width = Mathf.Min(760f, Screen.width - 32f);
@@ -244,18 +383,20 @@ public sealed class DemoFireHud : MonoBehaviour
             bubbleHintStyle.normal.textColor = new Color(0.25f, 0.22f, 0.2f, 1f);
         }
 
-        if (showingReaction)
+        if (!message.isIntro)
         {
-            GUI.Label(new Rect(rect.x + 36f, rect.y + 26f, width - 72f, 40f), reactionTitle, bubbleTitleStyle);
-            GUI.Label(new Rect(rect.x + 40f, rect.y + 66f, width - 80f, 110f), reactionText, bubbleTextStyle);
+            if (string.IsNullOrEmpty(message.body))
+            {
+                GUI.Label(new Rect(rect.x + 36f, rect.y + 62f, width - 72f, 88f), message.title, bubbleTitleStyle);
+                return;
+            }
+            GUI.Label(new Rect(rect.x + 36f, rect.y + 26f, width - 72f, 40f), message.title, bubbleTitleStyle);
+            GUI.Label(new Rect(rect.x + 40f, rect.y + 66f, width - 80f, 110f), message.body, bubbleTextStyle);
             return;
         }
 
-        GUI.Label(new Rect(rect.x + 36f, rect.y + 26f, width - 72f, 40f), "Пожежа!", bubbleTitleStyle);
-        GUI.Label(new Rect(rect.x + 40f, rect.y + 66f, width - 80f, 90f),
-            "Я прихопив вогнегасники." +
-            "\nЧитати інструкцію ніколи тож давай просто закинем їх у вогонь." +
-            "\n...це ж безпечно! Так. Так?", bubbleTextStyle);
+        GUI.Label(new Rect(rect.x + 36f, rect.y + 26f, width - 72f, 40f), message.title, bubbleTitleStyle);
+        GUI.Label(new Rect(rect.x + 40f, rect.y + 66f, width - 80f, 90f), message.body, bubbleTextStyle);
         GUI.Label(new Rect(rect.x + 40f, rect.y + 150f, width - 80f, 24f), "Натисни 2 щоб вибрати вогнегасник.", bubbleHintStyle);
     }
 
@@ -284,7 +425,37 @@ public sealed class DemoFireHud : MonoBehaviour
                 reactionText = "Кинь у нього сокирою якщо не хочеш чекать.";
                 break;
         }
-        reactionExpiresAt = Time.unscaledTime + 3.5f;
+        EnqueueMessage(reactionTitle, reactionText, 2f, false);
+    }
+
+    private void HandleFireExtinguished(DemoFirePatch fire)
+    {
+        if (firstFireReactionQueued) return;
+        firstFireReactionQueued = true;
+        EnqueueMessage("Невже спрацювало!", string.Empty, 2f, false);
+    }
+
+    private void EnqueueMessage(string title, string body, float duration, bool isIntro)
+    {
+        messageQueue.Enqueue(new BubbleMessage(title, body, duration, isIntro));
+        if (messageQueue.Count>2)
+            messageQueue.Dequeue();
+    }
+
+    private void UpdateMessages()
+    {
+        var keyboard = Keyboard.current;
+        var dismissPressed = keyboard != null && (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame);
+        if (hasCurrentMessage && (dismissPressed || Time.unscaledTime >= currentMessageExpiresAt))
+        {
+            hasCurrentMessage = false;
+            nextMessageAllowedAt = Time.unscaledTime + messageTransitionDelay;
+        }
+
+        if (hasCurrentMessage || messageQueue.Count == 0 || Time.unscaledTime < nextMessageAllowedAt) return;
+        currentMessage = messageQueue.Dequeue();
+        hasCurrentMessage = true;
+        currentMessageExpiresAt = Time.unscaledTime + currentMessage.duration;
     }
 
     private static void DrawDistanceLabel(Vector2 point, float distance, bool arrow)

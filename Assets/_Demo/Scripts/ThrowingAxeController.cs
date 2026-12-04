@@ -92,6 +92,11 @@ public sealed class ThrowingAxeController : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        SelectItem(1);
+    }
+
     private void Update()
     {
         var keyboard = Keyboard.current;
@@ -226,29 +231,23 @@ public sealed class ThrowingAxeController : MonoBehaviour
 
     private void Throw(Transform item, Vector3 velocity)
     {
+        var previousPosition = item.position;
         item.SetParent(null, true);
         item.position = GetLaunchOrigin();
         item.rotation = Quaternion.FromToRotation(item.up, velocity.normalized) * item.rotation;
         item.gameObject.SetActive(true);
 
         var meshCollider = item.GetComponent<MeshCollider>();
-        if (meshCollider != null)
+        if (meshCollider != null) meshCollider.convex = true;
+        if (selectedIndex == 0 && item.GetComponent<Collider>() == null)
         {
-            meshCollider.convex = true;
+            var axeCollider = item.gameObject.AddComponent<BoxCollider>();
+            axeCollider.center = new Vector3(0f, 0f, 0.35f);
+            axeCollider.size = new Vector3(0.18f, 0.18f, 0.9f);
         }
         else if (item.GetComponent<Collider>() == null)
         {
-            var meshFilter = item.GetComponentInChildren<MeshFilter>();
-            if (meshFilter != null && meshFilter.sharedMesh != null)
-            {
-                meshCollider = item.gameObject.AddComponent<MeshCollider>();
-                meshCollider.sharedMesh = meshFilter.sharedMesh;
-                meshCollider.convex = true;
-            }
-            else
-            {
-                item.gameObject.AddComponent<BoxCollider>();
-            }
+            item.gameObject.AddComponent<BoxCollider>();
         }
 
         foreach (var collider in item.GetComponentsInChildren<Collider>(true))
@@ -263,9 +262,21 @@ public sealed class ThrowingAxeController : MonoBehaviour
         foreach (var itemCollider in itemColliders)
             if (playerCollider != itemCollider) Physics.IgnoreCollision(playerCollider, itemCollider, true);
 
+        var castCollider = itemColliders.Length > 0 ? itemColliders[0] : null;
+        if (castCollider != null)
+        {
+            var launchOffset = item.position - previousPosition;
+            if (launchOffset.sqrMagnitude > 0.0001f &&
+                castCollider is BoxCollider box &&
+                Physics.BoxCast(previousPosition + box.center, box.size * 0.5f, launchOffset.normalized,
+                    out var launchHit, item.rotation, launchOffset.magnitude, Physics.DefaultRaycastLayers,
+                    QueryTriggerInteraction.Ignore))
+                item.position = launchHit.point + launchHit.normal * (box.size.magnitude * 0.5f + 0.03f);
+        }
+
         var body = item.gameObject.AddComponent<Rigidbody>();
         body.mass = selectedIndex == 0 ? 0.8f : 1.2f;
-        body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        body.collisionDetectionMode = selectedIndex == 0 ? CollisionDetectionMode.ContinuousSpeculative : CollisionDetectionMode.ContinuousDynamic;
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.linearVelocity = velocity;
         body.angularVelocity = velocity.normalized * spinRadiansPerSecond;
@@ -280,11 +291,11 @@ public sealed class ThrowingAxeController : MonoBehaviour
     {
         var trail = item.GetComponent<TrailRenderer>();
         if (trail == null) trail = item.gameObject.AddComponent<TrailRenderer>();
-        trail.time = 0.75f;
+        trail.time = 0.375f;
         trail.minVertexDistance = 0.08f;
         trail.numCornerVertices = 3;
         trail.numCapVertices = 3;
-        trail.widthMultiplier = selectedIndex == 0 ? 0.18f : 0.24f;
+        trail.widthMultiplier = selectedIndex == 0 ? 0.09f : 0.12f;
         trail.widthCurve = new AnimationCurve(new Keyframe(0f, 0.2f), new Keyframe(0.2f, 1f), new Keyframe(1f, 0f));
         var start = selectedIndex == 0 ? new Color(1f, 0.78f, 0.25f, 0.95f) : new Color(0.82f, 0.93f, 1f, 0.9f);
         var end = selectedIndex == 0 ? new Color(1f, 0.2f, 0.03f, 0f) : new Color(0.45f, 0.75f, 1f, 0f);

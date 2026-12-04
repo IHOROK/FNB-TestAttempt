@@ -14,12 +14,22 @@ public sealed class ThrowableProjectile : MonoBehaviour
     private const float ActiveMotionSpeed = 0.35f;
     private const float RocketDuration = 2f;
     private const float AcrobaticsDuration = 2f;
-    private const float NormalExplosionDelay = 4f;
-    private const float RocketChance = 0.1f;
-    private const float AcrobaticsChance = 0.2f;
+    private const float NormalExplosionDelay = 2f;
+    private const float RocketChance = 0.25f;//0.1f;
+    private const float AcrobaticsChance = 0.25f;//0.2f;
     private const float RocketSpeed = 16f;
     private const float AcrobaticsSpinSpeed = 22f;
     private const float AcrobaticsBounceImpulse = 4.5f;
+    private const float ExplosionEffectLifetime = 4.2f;
+    private const string ExplosionEffectResourcePath = "FireExtinguisherBlast";
+    private const string ExplosionSoundResourcePath = "Explosion1";
+    private const string CollisionSoundResourcePath = "Impact";
+    private const float MetalCollisionPitch = 1.15f;
+    private const float AxeCollisionPitch = 0.82f;
+    private const float CollisionSoundVolume = 0.75f;
+    private static AudioClip collisionSoundClip;
+    private static GameObject explosionEffectPrefab;
+    private static AudioClip explosionSoundClip;
     private ThrowableProjectileType type;
     private Transform ownerRoot;
     private float blastRadius;
@@ -106,11 +116,35 @@ public sealed class ThrowableProjectile : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         if (collision == null) return;
+        if (type == ThrowableProjectileType.FireExtinguisher || IsActivelyMoving())
+            PlayCollisionSound(collision.GetContact(0).point);
         HandleFireContact(collision.collider);
         if (type != ThrowableProjectileType.Axe || !IsActivelyMoving() || collision == null) return;
         var target = collision.collider.GetComponentInParent<ThrowableProjectile>();
         if (target != null && target.type == ThrowableProjectileType.FireExtinguisher)
             target.DetonateImmediately();
+    }
+
+    private void PlayCollisionSound(Vector3 position)
+    {
+        if (collisionSoundClip == null)
+            collisionSoundClip = Resources.Load<AudioClip>(CollisionSoundResourcePath);
+        if (collisionSoundClip == null) return;
+
+        var soundObject = new GameObject("Projectile Collision Sound");
+        soundObject.transform.position = position;
+        var source = soundObject.AddComponent<AudioSource>();
+        source.clip = collisionSoundClip;
+        source.playOnAwake = false;
+        source.spatialBlend = 1f;
+        source.dopplerLevel = 0f;
+        source.rolloffMode = AudioRolloffMode.Linear;
+        source.minDistance = 3f;
+        source.maxDistance = 45f;
+        source.volume = CollisionSoundVolume;
+        source.pitch = type == ThrowableProjectileType.FireExtinguisher ? MetalCollisionPitch : AxeCollisionPitch;
+        source.Play();
+        Destroy(soundObject, collisionSoundClip.length / Mathf.Abs(source.pitch) + 0.1f);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -281,77 +315,27 @@ public sealed class ThrowableProjectile : MonoBehaviour
 
     private static void CreateExplosionEffect(Vector3 position, float radius)
     {
-        var effectObject = new GameObject("Fire Extinguisher Blast");
-        effectObject.transform.position = position;
-        var particles = effectObject.AddComponent<ParticleSystem>();
-        var main = particles.main;
-        main.playOnAwake = false;
-        particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        main.loop = false;
-        main.duration = 0.8f;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(2f, 3f);
-        main.startSpeed = new ParticleSystem.MinMaxCurve(0.5f, 1.8f);
-        main.startSize = new ParticleSystem.MinMaxCurve(0.45f, 0.9f);
-        main.startColor = new Color(0.78f, 0.82f, 0.86f, 0.38f);
-        main.gravityModifier = -0.12f;
-        main.maxParticles = 96;
-        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        if (explosionEffectPrefab == null)
+            explosionEffectPrefab = Resources.Load<GameObject>(ExplosionEffectResourcePath);
 
-        var emission = particles.emission;
-        emission.rateOverTime = 0f;
-        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 58) });
-
-        var shape = particles.shape;
-        shape.shapeType = ParticleSystemShapeType.Hemisphere;
-        shape.radius = Mathf.Clamp(radius * 0.12f, 0.3f, 0.75f);
-        shape.radiusThickness = 0.65f;
-
-        var colorOverLifetime = particles.colorOverLifetime;
-        colorOverLifetime.enabled = true;
-        var cloudGradient = new Gradient();
-        cloudGradient.SetKeys(
-            new[]
-            {
-                new GradientColorKey(new Color(0.72f, 0.76f, 0.8f), 0f),
-                new GradientColorKey(new Color(0.88f, 0.9f, 0.92f), 0.55f),
-                new GradientColorKey(new Color(0.76f, 0.79f, 0.82f), 1f)
-            },
-            new[]
-            {
-                new GradientAlphaKey(0f, 0f),
-                new GradientAlphaKey(0.42f, 0.12f),
-                new GradientAlphaKey(0.3f, 0.55f),
-                new GradientAlphaKey(0f, 1f)
-            });
-        colorOverLifetime.color = cloudGradient;
-
-        var sizeOverLifetime = particles.sizeOverLifetime;
-        sizeOverLifetime.enabled = true;
-        sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
-            new Keyframe(0f, 0.45f), new Keyframe(0.45f, 1.1f), new Keyframe(1f, 1.45f)));
-
-        var particleRenderer = effectObject.GetComponent<ParticleSystemRenderer>();
-        particleRenderer.renderMode = ParticleSystemRenderMode.Billboard;
-        particleRenderer.alignment = ParticleSystemRenderSpace.View;
-        var particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
-        if (particleShader == null) particleShader = Shader.Find("Particles/Standard Unlit");
-        if (particleShader != null)
+        if (explosionEffectPrefab == null)
         {
-            var softParticleTexture = CreateSoftParticleTexture();
-            var particleMaterial = new Material(particleShader) { name = "Extinguisher smoke cloud material" };
-            particleMaterial.SetTexture("_BaseMap", softParticleTexture);
-            particleMaterial.SetFloat("_Surface", 1f);
-            particleMaterial.SetFloat("_Blend", 0f);
-            particleMaterial.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
-            particleMaterial.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-            particleMaterial.SetFloat("_ZWrite", 0f);
-            particleMaterial.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            particleMaterial.DisableKeyword("_SURFACE_TYPE_OPAQUE");
-            particleMaterial.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
-            particleRenderer.sharedMaterial = particleMaterial;
-            Destroy(particleMaterial, 4.2f);
-            Destroy(softParticleTexture, 4.2f);
+            Debug.LogError($"Missing explosion effect prefab at Resources/{ExplosionEffectResourcePath}.prefab");
+            return;
         }
+
+        var effectObject = Instantiate(explosionEffectPrefab, position, Quaternion.identity);
+        effectObject.name = "Fire Extinguisher Blast";
+        if (explosionSoundClip == null)
+            explosionSoundClip = Resources.Load<AudioClip>(ExplosionSoundResourcePath);
+        if (explosionSoundClip != null)
+            AudioSource.PlayClipAtPoint(explosionSoundClip, position, 0.85f);
+        else
+            Debug.LogWarning($"Missing explosion sound at Resources/{ExplosionSoundResourcePath}.wav");
+
+        var particles = effectObject.GetComponent<ParticleSystem>();
+        var shape = particles.shape;
+        shape.radius = Mathf.Clamp(radius * 0.12f, 0.3f, 0.75f);
 
         var lightObject = new GameObject("Blast Flash");
         lightObject.transform.position = position;
@@ -362,31 +346,7 @@ public sealed class ThrowableProjectile : MonoBehaviour
         light.range = radius * 1.2f;
         Destroy(lightObject, 0.22f);
 
-        particles.Play();
-        Destroy(effectObject, 4.2f);
-    }
-
-    private static Texture2D CreateSoftParticleTexture()
-    {
-        const int size = 64;
-        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false, true)
-        {
-            name = "Soft smoke particle",
-            filterMode = FilterMode.Bilinear,
-            wrapMode = TextureWrapMode.Clamp
-        };
-        var pixels = new Color[size * size];
-        var center = new Vector2((size - 1) * 0.5f, (size - 1) * 0.5f);
-        var radius = size * 0.5f;
-        for (var y = 0; y < size; y++)
-        for (var x = 0; x < size; x++)
-        {
-            var normalizedDistance = Vector2.Distance(new Vector2(x, y), center) / radius;
-            var alpha = 1f - Mathf.SmoothStep(0.2f, 1f, normalizedDistance);
-            pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
-        }
-        texture.SetPixels(pixels);
-        texture.Apply(false, true);
-        return texture;
+        particles.Play(true);
+        Destroy(effectObject, ExplosionEffectLifetime);
     }
 }

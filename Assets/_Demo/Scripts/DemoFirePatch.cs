@@ -3,6 +3,8 @@ using UnityEngine;
 /// <summary>A single extinguishable fire effect placed on the active demo terrain.</summary>
 public sealed class DemoFirePatch : MonoBehaviour
 {
+    public static event System.Action<DemoFirePatch> FireExtinguished;
+
     [SerializeField, Min(0.1f)] private float extinguishRadius = 1.8f;
     [SerializeField, Min(0f)] private float extinguishDelay = 0.15f;
     private bool extinguished;
@@ -34,6 +36,7 @@ public sealed class DemoFirePatch : MonoBehaviour
     {
         if (extinguished) return;
         extinguished = true;
+        FireExtinguished?.Invoke(this);
         foreach (var particles in GetComponentsInChildren<ParticleSystem>(true))
             particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         if (fireAudio != null) fireAudio.Stop();
@@ -59,6 +62,8 @@ public sealed class DemoFirePatch : MonoBehaviour
         var projectile = other.GetComponentInParent<ThrowableProjectile>();
         if (projectile != null && projectile.ProjectileType == ThrowableProjectileType.FireExtinguisher)
             projectile.DetonateOnFire();
+
+        if (IsPlayerCollider(other)) DemoFireHud.NotifyPlayerEnteredFire();
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -66,5 +71,15 @@ public sealed class DemoFirePatch : MonoBehaviour
         var projectile = collision.collider.GetComponentInParent<ThrowableProjectile>();
         if (projectile != null && projectile.ProjectileType == ThrowableProjectileType.FireExtinguisher)
             projectile.DetonateOnFire();
+
+        if (IsPlayerCollider(collision.collider)) DemoFireHud.NotifyPlayerEnteredFire();
+    }
+
+    private static bool IsPlayerCollider(Collider collider)
+    {
+        if (collider == null) return false;
+        if (collider.CompareTag("Player")) return true;
+        var root = collider.transform.root;
+        return root != null && (root.CompareTag("Player") || root.name == "FirefighterPlayer");
     }
 }
